@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { Auth0Provider } from '@auth0/nextjs-auth0/client';
-import "./globals.css";
+// import "./globals.css";
+import Script from "next/script";
 import { Toaster } from "react-hot-toast";
 import HeaderLayout from "@/components/uiComponents/HeaderLayout";
 import FooterLayout from "@/components/uiComponents/FooterLayout";
@@ -36,16 +37,23 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <Auth0Provider>
-        <body
-          // className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased`}
-        >
-          <HeaderLayout />
-          {children}
-          <FooterLayout />
-          <Toaster />
-        </body>
-      </Auth0Provider>
-    </html>
+      <head>
+  {/* Google AdSense Script */}
+  <Script
+    async
+    strategy="afterInteractive"
+    crossOrigin="anonymous"
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6395874162448865"
+  />
+</head>
+      <body>
+    <Auth0Provider>
+      <HeaderLayout />
+      {children}
+      <FooterLayout />
+      <Toaster />
+    </Auth0Provider>
+  </body>
+</html>
   );
 }
