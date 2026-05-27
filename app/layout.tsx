@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { Auth0Provider } from '@auth0/nextjs-auth0/client';
-// import "./globals.css";
+import "./globals.css";
 import Script from "next/script";
 import { Toaster } from "react-hot-toast";
 import HeaderLayout from "@/components/uiComponents/HeaderLayout";
