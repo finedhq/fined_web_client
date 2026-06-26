@@ -34,15 +34,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isMaintenance = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true";
+
   return (
     <html lang="en">
       <Auth0Provider>
         <body
           // className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased`}
         >
-          <HeaderLayout />
+          {!isMaintenance && <HeaderLayout />}
           {children}
-          <FooterLayout />
+          {!isMaintenance && <FooterLayout />}
           <Toaster />
         </body>
       </Auth0Provider>
